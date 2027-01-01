@@ -1,3 +1,4 @@
+import { stopReminders } from '../../lib/reminders'
 import { useUnits } from '../../lib/useUnits'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { foodsFromCsv } from '../../lib/foodapi/csv'
@@ -52,6 +53,7 @@ export function Account() {
 
   async function signOut() {
     if (outbox.length + rejected.length + (await pendingPhotos()) && !confirm('Some changes or photos have not synced yet and will be lost. Sign out anyway?')) return
+    await stopReminders().catch(() => {})
     await supabase!.auth.signOut()
     clearLocal()
     await clearLocalPhotos()

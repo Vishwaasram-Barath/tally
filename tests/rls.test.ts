@@ -45,6 +45,15 @@ beforeAll(async () => {
 }, 60_000)
 
 describe('row-level security', () => {
+  it('keeps reminder subscriptions to their owner', async () => {
+    await as(alice)
+    await db.exec(`insert into push_subscriptions (endpoint, p256dh, auth, timezone, weigh_at) values ('https://push.example/a', 'k', 'a', 'Europe/London', '08:00')`)
+    await as(bob)
+    expect((await db.query('select * from push_subscriptions')).rows).toHaveLength(0)
+    await as(alice)
+    expect((await db.query('select * from push_subscriptions')).rows).toHaveLength(1)
+  })
+
   it('lets the owner read their rows', async () => {
     await as(alice)
     expect((await db.query('select * from diary_entries')).rows).toHaveLength(1)

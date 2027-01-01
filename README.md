@@ -111,6 +111,22 @@ npx wrangler pages deploy dist --project-name tally --branch main
 
 Do not run `supabase config push`: `supabase/config.toml` holds the localhost address and would overwrite the Site URL.
 
+## Reminders (optional)
+
+Daily weigh-in, food log and weekly check-in notifications, turned on per device under *More > Reminders*. On your own server, set them up once:
+
+```powershell
+npx supabase db push --remote
+```
+```powershell
+node scripts/setup-reminders.mjs https://your-app.pages.dev
+```
+```powershell
+npx supabase functions deploy remind
+```
+
+Then paste `supabase/.temp/reminders-cron.sql` into the Supabase SQL editor, run it, and build and deploy the app again.
+
 ## Install on your devices
 
 - Android: open the address in Chrome, menu > *Add to Home screen* > *Install*.

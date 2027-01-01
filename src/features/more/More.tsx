@@ -5,12 +5,13 @@ import { LogSettingsSheet } from '../diary/LogSettingsSheet'
 import { Sheet } from '../Field'
 import { Icon, type IconName } from '../nav/Icon'
 import { Recipes } from '../recipes/Recipes'
+import { RemindersPage } from '../settings/Reminders'
 import { DataManager } from '../settings/DataManager'
 import { CoachingPage, IntegrationsPage, ShortcutsPage, ThemePicker, UnitsPage } from '../settings/Preferences'
 import { Account, DataExport } from '../settings/Settings'
 import { ExpenditureSheet } from '../strategy/ExpenditureSheet'
 
-type Page = 'account' | 'integrations' | 'units' | 'dashboard' | 'log' | 'shortcuts' | 'expenditure' | 'strategy' | 'recipes' | 'export' | 'data'
+type Page = 'account' | 'integrations' | 'units' | 'dashboard' | 'log' | 'shortcuts' | 'expenditure' | 'strategy' | 'recipes' | 'export' | 'data' | 'reminders'
 
 export function More({ onSetup, email }: { onSetup: () => void; email?: string }) {
   const { rejected } = useStore()
@@ -34,6 +35,7 @@ export function More({ onSetup, email }: { onSetup: () => void; email?: string }
         {row('account', 'Account', () => setPage('account'))}
         {row('share', 'Integrations', () => setPage('integrations'))}
         {row('metrics', 'Units', () => setPage('units'))}
+        {row('check', 'Reminders', () => setPage('reminders'))}
       </>)}
       {group('Feature Settings', <>
         {row('dashboard', 'Dashboard', () => setPage('dashboard'))}
@@ -52,6 +54,7 @@ export function More({ onSetup, email }: { onSetup: () => void; email?: string }
 
       {page === 'account' && full('Account', <Account />)}
       {page === 'integrations' && full('Integrations', <IntegrationsPage />)}
+      {page === 'reminders' && full('Reminders', <RemindersPage />)}
       {page === 'units' && full('Units', <UnitsPage />)}
       {page === 'dashboard' && <Customise onClose={close} />}
       {page === 'log' && <LogSettingsSheet onClose={close} />}
