@@ -1,8 +1,8 @@
 :root { color-scheme: light dark; --chip: #e6e6e4; --bg: #f3f3f2; --card: #ffffff; --text: #141414; --muted: #5f6164; --line: #dcdcda; --accent: #141414; --on-accent: #ffffff; --bad: #b3261e;
   --kcal: #3b74d9; --protein: #d95f3b; --fat: #a87900; --carbs: #2f8f5b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --chip: #303030; --bg: #121212; --card: #1f1f1f; --text: #f2f2f2; --muted: #a3a3a3; --line: #343434; --accent: #f2f2f2; --on-accent: #121212; --bad: #ff8a80;
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --chip: #222222; --bg: #000000; --card: #121212; --text: #f2f2f2; --muted: #a3a3a3; --line: #2a2a2a; --accent: #f2f2f2; --on-accent: #000000; --bad: #ff8a80;
   --kcal: #6a9ffb; --protein: #ff8a65; --fat: #ffd166; --carbs: #5cbb86; } }
-:root[data-theme=dark] { color-scheme: dark; --chip: #303030; --bg: #121212; --card: #1f1f1f; --text: #f2f2f2; --muted: #a3a3a3; --line: #343434; --accent: #f2f2f2; --on-accent: #121212; --bad: #ff8a80;
+:root[data-theme=dark] { color-scheme: dark; --chip: #222222; --bg: #000000; --card: #121212; --text: #f2f2f2; --muted: #a3a3a3; --line: #2a2a2a; --accent: #f2f2f2; --on-accent: #000000; --bad: #ff8a80;
   --kcal: #6a9ffb; --protein: #ff8a65; --fat: #ffd166; --carbs: #5cbb86; }
 :root[data-theme=light] { color-scheme: light; }
 * { box-sizing: border-box; }
@@ -229,8 +229,8 @@ button.theme b { font-size: 1.3rem; }
 button.theme i { width: 44px; height: 8px; background: radial-gradient(circle 4px at 4px, #ff8a65 98%, transparent), radial-gradient(circle 4px at 16px, #ffd166 98%, transparent), radial-gradient(circle 4px at 28px, #5cbb86 98%, transparent), radial-gradient(circle 4px at 40px, #b18cff 98%, transparent); }
 button.theme span { font-size: .75rem; }
 button.theme.light { background: #fff; color: #141414; }
-button.theme.dark { background: #1f1f1f; color: #f2f2f2; }
-button.theme.auto { background: linear-gradient(to bottom, #fff 50%, #1f1f1f 50%); color: #141414; }
+button.theme.dark { background: #000; color: #f2f2f2; }
+button.theme.auto { background: linear-gradient(to bottom, #fff 50%, #000 50%); color: #141414; }
 button.theme.auto span { color: #f2f2f2; }
 .checkin { display: flex; justify-content: center; padding: 20px 0 28px; }
 button.ring { width: 200px; height: 200px; }
