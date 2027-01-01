@@ -23,7 +23,7 @@ Tally is a calorie and macro tracker for your phone and PC. It installs from the
 - **Lightly tested.** It has run on one Android phone and one Windows PC. iPhone is untried.
 - **Use Chrome to install on Android.** Brave gives you a shortcut wearing a Brave badge.
 
-Not affiliated with or endorsed by MacroFactor. The male body fat pictures are cropped from its app and belong to its makers. This is a personal project, and nothing in it is medical or diet advice.
+Not affiliated with or endorsed by MacroFactor. The male body fat pictures are cropped from its app and belong to its makers. The code is under the [MIT licence](LICENSE), which does not cover those pictures. This is a personal project, and nothing in it is medical or diet advice.
 
 ## Running it
 
