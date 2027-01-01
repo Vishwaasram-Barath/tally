@@ -15,7 +15,7 @@ Tally is a calorie and macro tracker for your phone and PC. It installs from the
 ## What it doesn't do (the honest part)
 
 - **No photo logging inside the app.** To log a meal from a photo you send it to Claude, which writes it to your diary through a connector. You need your own Claude account for that.
-- **Bring your own backend.** There is no "sign up and go". You set up Supabase and Cloudflare yourself (free plans, steps below).
+- **It's a hobby server.** You can use mine (below) or set up your own Supabase and Cloudflare (free plans, steps further down).
 - **Estimates are estimates.** A photo of dal cannot tell how much ghee went in. The expenditure maths is my own approximation, not MacroFactor's.
 - **No Indian food database yet.** You can import a CSV of your own.
 - **Steps are typed or imported.** Nothing reads them from your phone.
@@ -25,7 +25,31 @@ Tally is a calorie and macro tracker for your phone and PC. It installs from the
 
 Not affiliated with or endorsed by MacroFactor. The male body fat pictures are cropped from its app and belong to its makers. The code is under the [MIT licence](LICENSE), which does not cover those pictures. This is a personal project, and nothing in it is medical or diet advice.
 
-## Running it
+## Just want to use it?
+
+No setup needed: open **https://tally-bhf.pages.dev** and sign in or press **Create account**.
+
+New accounts are switched off most of the time. If it won't let you in, ask me to open them.
+
+Before you do:
+
+- Your diary is stored in my Supabase project. Other users can't see it, but I technically can, as I run the database.
+- It runs on free plans, so there's no promise it stays up. Export a backup now and then under *More > Data Export*.
+- For USDA food search, add your own free key under *More > Account*.
+
+### Put it on your phone
+
+**Android**
+1. Open the link in **Chrome** (not Brave).
+2. Tap **⋮ > Add to Home screen > Install**.
+
+**iPhone or iPad** (not tried yet)
+1. Open the link in **Safari**.
+2. Tap **Share > Add to Home Screen**, leaving **Open as Web App** on if you see it.
+
+**PC:** use the install icon in Chrome's or Edge's address bar.
+
+## Running your own
 
 Run every command below in PowerShell, inside this project folder. You need [Node.js](https://nodejs.org) 22.12 or newer.
 
