@@ -30,8 +30,8 @@ const check = <T>({ data, error }: { data: T; error: { message: string } | null 
 }
 
 // deno-lint-ignore no-explicit-any
-export function tallyServer(db: any) {
-  const server = new McpServer({ name: 'tally', version: '0.1.0' })
+export function nibbledgerServer(db: any) {
+  const server = new McpServer({ name: 'nibbledger', version: '0.1.0' })
 
   server.registerTool(
     'search_food',

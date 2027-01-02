@@ -3,11 +3,11 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createMcpHandler } from '@modelcontextprotocol/server'
 import { pipeline } from '@supabase/middleware'
 import { withOAuthProtectedResource, withSupabase } from '@supabase/server'
-import { tallyServer } from './tools.ts'
+import { nibbledgerServer } from './tools.ts'
 
 Deno.serve(
   pipeline([withOAuthProtectedResource(), withSupabase({ auth: 'user' })], async (req, { supabase }) => {
-    const handler = createMcpHandler(() => tallyServer(supabase), { onerror: (e: unknown) => console.error(e) })
+    const handler = createMcpHandler(() => nibbledgerServer(supabase), { onerror: (e: unknown) => console.error(e) })
     return handler.fetch(req)
   }),
 )

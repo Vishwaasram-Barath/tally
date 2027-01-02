@@ -34,7 +34,9 @@ appendFileSync('.env.local', `\nVITE_VAPID_PUBLIC_KEY=${publicKey}\n`)
 writeFileSync('supabase/.temp/reminders-cron.sql', `-- Paste into the Supabase SQL editor and run once. It holds a secret: do not share or commit it.
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
-select cron.schedule('tally-reminders', '*/15 * * * *', $job$
+-- Drop any earlier schedule for this function, so only one job sends reminders.
+select cron.unschedule(jobid) from cron.job where command like '%/functions/v1/remind%';
+select cron.schedule('nibbledger-reminders', '*/15 * * * *', $job$
   select net.http_post(
     url := '${url}/functions/v1/remind',
     headers := jsonb_build_object('x-cron-secret', '${cronSecret}'),

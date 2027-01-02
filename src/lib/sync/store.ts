@@ -26,6 +26,7 @@ export const keyOf = (table: TableName, row: object): string => {
 
 let state: State = { data: emptyData(), outbox: [], rejected: [], owner: null, syncing: false, ready: false, pulled: false, behind: false, unreachable: false, unsaved: false }
 const listeners = new Set<() => void>()
+// Keeps its first name: data saved on devices is stored under it.
 const STORAGE = 'tally-state'
 
 function show(next: Partial<State>) {
@@ -80,7 +81,7 @@ type Message =
   | { owner: string | null; ops: Op[] }
   | { owner: string | null; sent: string; refused?: Rejected }
   | { owner: string | null; dropped: true }
-const tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('tally')
+const tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('nibbledger')
 const tell = (m: Message) => tabs?.postMessage(m)
 tabs?.addEventListener('message', ({ data: m }: MessageEvent<Message>) => {
   if (!('ops' in m) && !('sent' in m) && !('dropped' in m)) return show(cleared())
@@ -154,7 +155,7 @@ export function sync(): Promise<void> {
     return running
   }
   // One tab at a time, so that an older change cannot reach the server after a newer one.
-  const alone = (run: () => Promise<void>): Promise<void> => (globalThis.navigator?.locks ? navigator.locks.request('tally-sync', run).then(() => {}) : run())
+  const alone = (run: () => Promise<void>): Promise<void> => (globalThis.navigator?.locks ? navigator.locks.request('nibbledger-sync', run).then(() => {}) : run())
   running = alone(async () => {
     commit({ syncing: true })
     const owner = state.owner

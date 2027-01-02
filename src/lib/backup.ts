@@ -17,7 +17,7 @@ function place(table: TableName, rows: Row[]): Row[] {
   return rows.map((r) => (here.has(same(r)) ? { ...r, id: here.get(same(r)) } : r))
 }
 
-export const toBackup = () => JSON.stringify({ tally: 1, data: snapshot().data }, null, 2)
+export const toBackup = () => JSON.stringify({ nibbledger: 1, data: snapshot().data }, null, 2)
 
 /** Adds or replaces every row in the file. Returns how many rows were read. */
 export function restoreBackup(text: string): number {

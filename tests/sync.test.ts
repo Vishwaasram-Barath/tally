@@ -186,7 +186,7 @@ describe('every table', () => {
     const store = await start()
     const { restoreBackup } = await import('../src/lib/backup')
     store.put('body_metrics', { id: 'here', date: day, metric: 'neck_cm', value: 36 })
-    restoreBackup(JSON.stringify({ tally: 1, data: { body_metrics: [sample.body_metrics] } }))
+    restoreBackup(JSON.stringify({ nibbledger: 1, data: { body_metrics: [sample.body_metrics] } }))
     expect(store.snapshot().data.body_metrics).toEqual([{ ...sample.body_metrics, id: 'here' }])
     expect(() => restoreBackup(JSON.stringify({ data: { weights: [{ date: day, kg: 70 }], notes: [null] } }))).toThrow(/damaged/)
     expect(store.snapshot().data.weights).toHaveLength(0)

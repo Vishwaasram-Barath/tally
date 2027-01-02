@@ -1,6 +1,6 @@
 // Calls every connector tool the way Claude does, over MCP, against a database held in memory.
 import { createMcpHandler } from '@modelcontextprotocol/server'
-import { tallyServer } from './tools.ts'
+import { nibbledgerServer } from './tools.ts'
 
 type Row = Record<string, unknown>
 
@@ -47,7 +47,7 @@ function fakeDb(failing: string[] = []) {
 }
 
 async function call(db: ReturnType<typeof fakeDb>, method: string, params: unknown) {
-  const handler = createMcpHandler(() => tallyServer(db))
+  const handler = createMcpHandler(() => nibbledgerServer(db))
   const response = await handler.fetch(new Request('http://localhost/mcp', {
     method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),

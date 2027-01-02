@@ -1,7 +1,5 @@
 # Nibbledger
 
-*Formerly Tally. Some addresses and commands below still use the old name.*
-
 MacroFactor asked me for money. I have a Claude subscription and a stubborn streak. So I built my own.
 
 Nibbledger is a calorie and macro tracker for your phone and PC. It installs from the browser, works offline, syncs through your own free Supabase project, and has no paywall, because I'd only be charging myself.
@@ -97,13 +95,13 @@ npx supabase functions deploy mcp
 npx wrangler login
 ```
 ```powershell
-npx wrangler pages project create tally --production-branch main
+npx wrangler pages project create nibbledger --production-branch main
 ```
 ```powershell
 npm run build
 ```
 ```powershell
-npx wrangler pages deploy dist --project-name tally --branch main
+npx wrangler pages deploy dist --project-name nibbledger --branch main
 ```
 
 6. **Supabase settings** (dashboard):
