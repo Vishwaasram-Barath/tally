@@ -9,6 +9,7 @@ import { DEFAULT_PROFILE } from '../../lib/expenditure'
 import { restoreBackup, toBackup } from '../../lib/backup'
 import { clearLocalPhotos, pendingPhotos } from '../../lib/photos'
 import { Num, numbers } from '../Field'
+import { ChangePassword } from './ChangePassword'
 import { energyMismatch } from '../../lib/nutrients'
 
 
@@ -83,6 +84,8 @@ export function Account() {
         <label>USDA API key (optional)<input name="usda_api_key" autoComplete="off" defaultValue={profile.usda_api_key ?? ''} /></label>
         <button className="primary">Save</button>
       </form>
+
+      {supabase && <ChangePassword />}
 
       {supabase
         ? <button onClick={signOut}>Sign out</button>
