@@ -27,7 +27,7 @@ Not affiliated with or endorsed by MacroFactor. The male body fat pictures are c
 
 ## Just want to use it?
 
-No setup needed: open **https://tally-bhf.pages.dev** and sign in or press **Create account**.
+No setup needed: open **https://nibbledger.pages.dev** and sign in or press **Create account**.
 
 New accounts are switched off most of the time. If it won't let you in, ask me to open them.
 
