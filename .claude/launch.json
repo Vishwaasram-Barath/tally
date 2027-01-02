@@ -1,7 +1,0 @@
-{
-  "version": "0.0.1",
-  "configurations": [
-    { "name": "nibbledger", "runtimeExecutable": "node", "runtimeArgs": ["node_modules/vite/bin/vite.js", "--port", "5173", "--strictPort"], "port": 5173 },
-    { "name": "nibbledger-local", "runtimeExecutable": "node", "runtimeArgs": ["node_modules/vite/bin/vite.js", "--mode", "localcheck", "--port", "5174", "--strictPort"], "port": 5174 }
-  ]
-}
