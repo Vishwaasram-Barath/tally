@@ -179,7 +179,7 @@ describe('every table', () => {
     expect(totals()).toEqual(before)
     expect(before).toEqual([250, 1800, 15])
     expect(server.rows.size).toBe(Object.keys(sample).length)
-    expect(() => restoreBackup('{"a":1}')).toThrow(/not a Tally backup/)
+    expect(() => restoreBackup('{"a":1}')).toThrow(/not a Nibbledger backup/)
   })
 
   it('replaces a row holding the same place, whatever its id, and refuses a damaged file whole', async () => {

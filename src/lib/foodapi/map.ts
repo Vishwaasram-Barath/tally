@@ -1,10 +1,10 @@
-// How each source's nutrient names map onto Tally's keys. A nutrient a source does not list stays missing.
+// How each source's nutrient names map onto Nibbledger's keys. A nutrient a source does not list stays missing.
 import type { Nutrients } from '../types'
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000
 const isNumber = (v: unknown): boolean => v !== '' && v != null && Number.isFinite(Number(v)) && Number(v) >= 0
 
-/** FoodData Central nutrient ids; their units already match Tally's. */
+/** FoodData Central nutrient ids; their units already match Nibbledger's. */
 const USDA: Record<string, number[]> = {
   alcohol_g: [1018], caffeine_mg: [1057], cholesterol_mg: [1253], choline_mg: [1180], water_g: [1051], fiber_g: [1079],
   sugars_g: [2000, 1063], added_sugars_g: [1235], starch_g: [1009], saturated_g: [1258], trans_g: [1257], mono_g: [1292], poly_g: [1293],
@@ -25,7 +25,7 @@ export function usdaNutrients(list: { nutrientId: number; value: number }[]): Nu
   return out
 }
 
-/** Open Food Facts gives every weight in grams per 100 g, so each is converted to Tally's unit. */
+/** Open Food Facts gives every weight in grams per 100 g, so each is converted to Nibbledger's unit. */
 const OFF: Record<string, [string, number]> = {
   fiber_g: ['fiber', 1], sugars_g: ['sugars', 1], added_sugars_g: ['added-sugars', 1], starch_g: ['starch', 1],
   saturated_g: ['saturated-fat', 1], trans_g: ['trans-fat', 1], mono_g: ['monounsaturated-fat', 1], poly_g: ['polyunsaturated-fat', 1],

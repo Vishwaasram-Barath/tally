@@ -106,7 +106,7 @@ main.narrow.setup { margin: 0 auto; padding: 16px 12px 32px; }
 .stages .on { color: var(--text); font-weight: 700; }
 .shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .shapes button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 14px; }
-.shapes svg, .shapes img { width: 100%; max-width: 120px; height: auto; }
+.shapes img { width: 100%; max-width: 120px; height: auto; }
 .shapes img, .slot img[alt=''] { border-radius: 10px; }
 input[type=range] { padding: 0; margin: 0; accent-color: var(--carbs); }
 .checkin { align-items: center; }

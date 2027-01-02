@@ -92,7 +92,7 @@ export function CheckIn({ onClose }: { onClose: () => void }) {
       )}
       {step === 'intro' && (
         <>
-          <p>Once a week Tally looks at what you logged and what you weighed, and suggests targets for the week ahead. Nothing changes unless you accept.</p>
+          <p>Once a week Nibbledger looks at what you logged and what you weighed, and suggests targets for the week ahead. Nothing changes unless you accept.</p>
           <button className="primary" onClick={next}>Start</button>
         </>
       )}

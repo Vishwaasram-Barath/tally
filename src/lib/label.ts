@@ -34,7 +34,7 @@ export function fromLabel(input: LabelInput): LabelFood {
   return {
     kcal: round2((input.energyUnit === 'kJ' ? kcal / KJ_PER_KCAL : kcal) * factor),
     protein: round2(protein * factor),
-    // Labels outside the US list carbohydrate without fibre; Tally stores the total, as USDA and INDB do.
+    // Labels outside the US list carbohydrate without fibre; Nibbledger stores the total, as USDA and INDB do.
     carbs: round2((carbs + (input.layout === 'eu' ? fiber ?? 0 : 0)) * factor),
     fat: round2(fat * factor),
     fiber: round2((fiber ?? 0) * factor),

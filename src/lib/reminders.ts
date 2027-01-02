@@ -11,7 +11,7 @@ export function unavailable() {
   if (!supabase) return 'Reminders need an account. This is local-only mode.'
   if (!key) return 'Reminders have not been set up on this server yet.'
   if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window))
-    return 'This browser cannot receive reminders. On an iPhone, add Tally to the home screen and open it from there.'
+    return 'This browser cannot receive reminders. On an iPhone, add Nibbledger to the home screen and open it from there.'
   return null
 }
 
@@ -30,9 +30,9 @@ export async function readReminders(): Promise<Reminders | null> {
 }
 
 export async function saveReminders(times: Reminders) {
-  if (await Notification.requestPermission() !== 'granted') throw new Error('Notifications are blocked. Allow them for Tally in your phone’s settings.')
+  if (await Notification.requestPermission() !== 'granted') throw new Error('Notifications are blocked. Allow them for Nibbledger in your phone’s settings.')
   const registration = await navigator.serviceWorker.getRegistration()
-  if (!registration) throw new Error('Tally is still installing. Close it, open it again and retry.')
+  if (!registration) throw new Error('Nibbledger is still installing. Close it, open it again and retry.')
   const current = (await subscription()) ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
   const { endpoint, keys } = current.toJSON()
   const { error } = await supabase!.from('push_subscriptions').upsert({

@@ -22,10 +22,10 @@ export const toBackup = () => JSON.stringify({ tally: 1, data: snapshot().data }
 /** Adds or replaces every row in the file. Returns how many rows were read. */
 export function restoreBackup(text: string): number {
   let file: unknown
-  try { file = JSON.parse(text) } catch { throw new Error('This is not a Tally backup (it is not JSON).') }
+  try { file = JSON.parse(text) } catch { throw new Error('This is not a Nibbledger backup (it is not JSON).') }
   // Files from the first version are the data object itself.
   const data = ((file as { data?: unknown })?.data ?? file) as Record<string, unknown>
-  if (!data || typeof data !== 'object' || !TABLES.some((t) => Array.isArray(data[t]))) throw new Error('This is not a Tally backup.')
+  if (!data || typeof data !== 'object' || !TABLES.some((t) => Array.isArray(data[t]))) throw new Error('This is not a Nibbledger backup.')
   // Checked before anything is written, so that a damaged file changes nothing.
   for (const table of TABLES) {
     const rows = data[table]

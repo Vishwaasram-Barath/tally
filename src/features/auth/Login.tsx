@@ -21,7 +21,7 @@ export function Login() {
 
   return (
     <main className="narrow">
-      <h1>{creating ? 'Create account' : 'Tally'}</h1>
+      <h1>{creating ? 'Create account' : 'Nibbledger'}</h1>
       {/* The key gives each page its own empty form. */}
       <form className="card stack" onSubmit={submit} key={creating ? 'create' : 'signin'}>
         <label>Email<input name="email" type="email" autoComplete="email" required /></label>

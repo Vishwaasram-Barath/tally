@@ -122,7 +122,7 @@ export function App() {
   return (
     <>
       <main className={searchBar ? 'with-search' : undefined}>
-        {unsaved && <p className="card error" role="alert">This device could not save your last change. Free up some space and do it again before closing Tally.</p>}
+        {unsaved && <p className="card error" role="alert">This device could not save your last change. Free up some space and do it again before closing Nibbledger.</p>}
         {needsDbUpdate({ behind, rejected }) && <DbUpdate />}
         {rejected.length > 0 && (
           <button className="error" onClick={() => go('more')}>{rejected.length} change(s) not accepted by the server. Tap for details.</button>

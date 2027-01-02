@@ -1,8 +1,10 @@
-# Tally
+# Nibbledger
+
+*Formerly Tally. Some addresses and commands below still use the old name.*
 
 MacroFactor asked me for money. I have a Claude subscription and a stubborn streak. So I built my own.
 
-Tally is a calorie and macro tracker for your phone and PC. It installs from the browser, works offline, syncs through your own free Supabase project, and has no paywall, because I'd only be charging myself.
+Nibbledger is a calorie and macro tracker for your phone and PC. It installs from the browser, works offline, syncs through your own free Supabase project, and has no paywall, because I'd only be charging myself.
 
 ## What it does
 
@@ -142,9 +144,9 @@ Then paste `supabase/.temp/reminders-cron.sql` into the Supabase SQL editor, run
 ## Connect Claude
 
 1. On claude.ai: *Settings > Connectors > Add custom connector*.
-2. URL: `https://YOUR_PROJECT_REF.supabase.co/functions/v1/mcp`. *More > Integrations* in Tally shows the last food Claude logged.
-3. Sign in on the Tally page that opens and press **Approve**.
-4. In the Claude app, send a meal photo or "log 2 rotis and a bowl of dal for lunch in Tally".
+2. URL: `https://YOUR_PROJECT_REF.supabase.co/functions/v1/mcp`. *More > Integrations* in Nibbledger shows the last food Claude logged.
+3. Sign in on the Nibbledger page that opens and press **Approve**.
+4. In the Claude app, send a meal photo or "log 2 rotis and a bowl of dal for lunch in Nibbledger".
 
 ## Backups
 

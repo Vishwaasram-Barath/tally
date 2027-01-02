@@ -10,7 +10,7 @@ export default defineConfig({
       includeAssets: ['icon.svg'],
       workbox: { importScripts: ['push-sw.js'] },
       manifest: {
-        name: 'Tally', short_name: 'Tally', description: 'Personal calorie and macro tracker',
+        name: 'Nibbledger', short_name: 'Nibbledger', description: 'Personal calorie and macro tracker',
         start_url: '/', display: 'standalone', background_color: '#000000', theme_color: '#000000',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

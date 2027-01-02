@@ -130,8 +130,8 @@ export function DataExport() {
       <section className="card stack">
         <h2>Your data</h2>
         <label>Import foods from CSV (values per 100 g)<input type="file" accept=".csv,text/csv" onChange={importFile} /></label>
-        <button onClick={() => download('tally-diary.csv', 'text/csv', diaryCsv())}>Export diary as CSV</button>
-        <button onClick={() => download('tally-backup.json', 'application/json', toBackup())}>Export everything as JSON</button>
+        <button onClick={() => download('nibbledger-diary.csv', 'text/csv', diaryCsv())}>Export diary as CSV</button>
+        <button onClick={() => download('nibbledger-backup.json', 'application/json', toBackup())}>Export everything as JSON</button>
         <label>Restore from a JSON backup<input type="file" name="restore" accept=".json,application/json" onChange={restore} /></label>
         <p className="muted small">Restoring adds the file’s rows and replaces rows with the same id or date. Progress photo files are not in the backup.</p>
       </section>

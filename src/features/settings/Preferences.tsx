@@ -30,7 +30,7 @@ export function UnitsPage() {
           </div>
         </section>
       ))}
-      <p className="muted small">Only what you see changes. Tally shows no distances yet.</p>
+      <p className="muted small">Only what you see changes. Nibbledger shows no distances yet.</p>
     </>
   )
 }

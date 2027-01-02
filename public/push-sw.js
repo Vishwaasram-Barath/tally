@@ -1,7 +1,7 @@
-// Shows the reminders the server sends, even while Tally is closed. Loaded by the service worker.
+// Shows the reminders the server sends, even while Nibbledger is closed. Loaded by the service worker.
 self.addEventListener('push', (event) => {
   const message = event.data ? event.data.json() : {}
-  event.waitUntil(self.registration.showNotification(message.title || 'Tally', {
+  event.waitUntil(self.registration.showNotification(message.title || 'Nibbledger', {
     body: message.body, tag: message.tag, icon: '/icon-192.png',
   }))
 })

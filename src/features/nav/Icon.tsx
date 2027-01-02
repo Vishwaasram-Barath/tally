@@ -1,4 +1,4 @@
-// Small line icons drawn for Tally.
+// Small line icons drawn for Nibbledger.
 const PATHS = {
   dashboard: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z',
   log: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
